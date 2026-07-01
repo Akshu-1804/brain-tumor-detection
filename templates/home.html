@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% block content %}
+
+{% if current_user.role == 'patient' %}
+<!-- ========== PATIENT HOME ========== -->
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="glass-card p-4">
+            <h4 class="mb-3"><i class="fas fa-cloud-upload-alt me-2"></i>Upload MRI Scan</h4>
+            <p class="text-light" style="opacity:0.8;">Supported: JPG, PNG, JPEG</p>
+            <form action="{{ url_for('upload') }}" method="POST" enctype="multipart/form-data" id="upload-form">
+                <div class="mb-3">
+                    <input type="file" name="file" id="file-input" class="form-control" accept="image/*" required>
+                </div>
+                <!-- Live image preview container -->
+                <div id="preview-container" style="display:none; text-align:center; margin-bottom:15px;">
+                    <img id="preview-image" src="" alt="MRI Preview" style="max-height:200px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
+                </div>
+                <!-- Loading spinner container -->
+                <div id="loading-spinner" style="display:none; text-align:center; margin-top:15px;">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Analysing...</span>
+                    </div>
+                    <p class="mt-2 fw-bold" style="color:#0ea5e9;">🧠 Analysing MRI scan...</p>
+                </div>
+                <button type="submit" class="btn btn-primary-glow w-100" id="analyze-btn">
+                    <i class="fas fa-microscope me-2"></i>Analyze Now
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="glass-card p-4">
+            <h4 class="mb-3"><i class="fas fa-history me-2"></i>Your Latest Report</h4>
+            {% if last_prediction %}
+                <p><strong>Date:</strong> {{ last_prediction.timestamp.strftime('%d %b %Y, %H:%M') }}</p>
+                <p><strong>Condition:</strong> {{ last_prediction.prediction.replace('_', ' ').title() }}</p>
+                <p><strong>Confidence:</strong> {{ "%.2f"|format(last_prediction.confidence) }}%</p>
+                <p><strong>Severity:</strong> 
+                    <span class="badge 
+                        {% if last_prediction.severity == 'Severe' %}badge-severe
+                        {% elif last_prediction.severity == 'Moderate' %}badge-moderate
+                        {% else %}badge-mild{% endif %}">
+                        {{ last_prediction.severity }}
+                    </span>
+                </p>
+                <div class="confidence-bar mt-2">
+                    <div class="confidence-fill" style="width: {{ last_prediction.confidence|round(1) }}%;"></div>
+                </div>
+                <small class="text-muted">{{ "%.1f"|format(last_prediction.confidence) }}% confidence</small>
+                <a href="{{ url_for('download_report', prediction_id=last_prediction.id) }}" class="btn btn-outline-glow w-100 mt-3">
+                    <i class="fas fa-file-pdf me-2"></i>Download PDF Report
+                </a>
+            {% else %}
+                <div class="alert alert-dark">No reports yet. Upload an MRI scan above.</div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% elif current_user.role == 'doctor' %}
+<!-- ========== DOCTOR HOME ========== -->
+<div class="glass-card p-4">
+    <h3 class="mb-4"><i class="fas fa-user-md me-2"></i>All Patient MRI Reports</h3>
+    {% if patients %}
+    <div class="table-responsive">
+        <table class="table table-dark-glass table-hover">
+            <thead>
+                <tr>
+                    <th>Patient</th>
+                    <th>Date</th>
+                    <th>Condition</th>
+                    <th>Confidence</th>
+                    <th>Severity</th>
+                    <th>Report</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pred in patients %}
+                <tr>
+                    <td>{{ pred.patient.full_name }}</td>
+                    <td>{{ pred.timestamp.strftime('%d %b %Y') }}</td>
+                    <td>{{ pred.prediction.replace('_', ' ').title() }}</td>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <span>{{ "%.1f"|format(pred.confidence) }}%</span>
+                            <div class="confidence-bar ms-2" style="width:80px;">
+                                <div class="confidence-fill" style="width: {{ pred.confidence|round(1) }}%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="badge 
+                            {% if pred.severity == 'Severe' %}badge-severe
+                            {% elif pred.severity == 'Moderate' %}badge-moderate
+                            {% else %}badge-mild{% endif %}">
+                            {{ pred.severity }}
+                        </span>
+                    </td>
+                    <td>
+                        <a href="{{ url_for('download_report', prediction_id=pred.id) }}" class="btn btn-sm btn-outline-glow">
+                            <i class="fas fa-download"></i> PDF
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <div class="alert alert-dark">No patient reports in the system yet.</div>
+    {% endif %}
+</div>
+{% endif %}
+
+<!-- Scripts for image preview & loading spinner -->
+<script>
+    const fileInput = document.getElementById('file-input');
+    const previewContainer = document.getElementById('preview-container');
+    const previewImage = document.getElementById('preview-image');
+    const loadingSpinner = document.getElementById('loading-spinner');
+    const uploadForm = document.getElementById('upload-form');
+
+    // Show live preview when file chosen
+    fileInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                previewImage.src = event.target.result;
+                previewContainer.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        } else {
+            previewContainer.style.display = 'none';
+        }
+    });
+
+    // Show loading spinner on form submit
+    uploadForm.addEventListener('submit', function() {
+        loadingSpinner.style.display = 'block';
+    });
+</script>
+{% endblock %}

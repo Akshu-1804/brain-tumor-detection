@@ -1,0 +1,30 @@
+software :
+set of instructions that solve a real time problem 
+eg: MS word ,games ,vs code,web browser , social media ,calculator 
+
+1. standalone application:
+  does not required internet pre -installed on the system 
+eg: calculator , ms word 
+
+2. web application :
+	application that requires internet and can be used on the web 
+eg: gmail, insta, socail media
+
+tools:
+1).Web Browser  (software 
+2).Web Server
+3).Web page
+4).World Wide Web 
+
+What is web?
+- the web (world wide web) is a system that allows users to access websites and web pages over the internet using a browser .
+- it used to share the information globally.
+- it was invented by Tim Berners-Lee in 1989
+
+difference b/w internet and web 
+
+- internet 
+	a global network of computers connected together ,like road of network 
+- web(WWW) 
+	 a service that runs on the internet and shows websites,
+like vehicles running on the road .

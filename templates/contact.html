@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div id="contact" class="glass-card p-5 mt-5 mb-5 hover-lift">
+    <h2 class="text-glow mb-3">Contact Us</h2>
+    <p class="text-dark-card">contact@neurodetect.ai |+1 (555) 123-4567</p>
+    <form>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <input type="text" class="form-control" placeholder="Your Name">
+            </div>
+            <div class="col-md-6 mb-3">
+                <input type="email" class="form-control" placeholder="Your Email">
+            </div>
+        </div>
+        <textarea class="form-control mb-3" rows="4" placeholder="Message"></textarea>
+        <button class="btn btn-primary-glow" type="submit">Send Message</button>
+    </form>
+</div>
+{% endblock %}

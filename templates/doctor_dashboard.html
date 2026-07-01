@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-4">
+  <h2 class="mb-4 fw-bold"><i class="fas fa-user-md me-2"></i>Doctor Dashboard – All Patient Reports</h2>
+
+  {% if predictions %}
+  <div class="row">
+    {% for pred in predictions %}
+    <div class="col-lg-4 col-md-6 mb-3">
+      <div class="card border-0 shadow-sm h-100 rounded-3">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start">
+            <h6 class="mb-1">{{ pred.patient.full_name }}</h6>
+            <span class="badge bg-teal">{{ pred.prediction.replace('_', ' ').title() }}</span>
+          </div>
+          <p class="mb-1"><small class="text-muted">{{ pred.timestamp.strftime('%d %b %Y, %H:%M') }}</small></p>
+          <p class="mb-1"><strong>Confidence:</strong> {{ "%.2f"|format(pred.confidence) }}%</p>
+          <p><strong>Severity:</strong> 
+            <span class="badge 
+              {% if pred.severity == 'Severe' %}bg-danger
+              {% elif pred.severity == 'Moderate' %}bg-warning text-dark
+              {% else %}bg-success{% endif %}">
+              {{ pred.severity }}
+            </span>
+          </p>
+          <div class="mt-2">
+            <a href="{{ url_for('download_report', prediction_id=pred.id) }}" class="btn btn-sm btn-outline-teal w-100">
+              <i class="fas fa-download"></i> Download PDF
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="alert alert-info">No reports available yet.</div>
+  {% endif %}
+</div>
+{% endblock %}

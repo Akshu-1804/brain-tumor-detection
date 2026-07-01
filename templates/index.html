@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+<!-- Hero Section -->
+<div class="row align-items-center min-vh-75 py-5">
+    <div class="col-lg-6 mb-4 mb-lg-0">
+        <div style="background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(8px); border-radius: 16px; padding: 2rem;">
+            <h1 class="display-4 fw-bold text-white">
+                <span style="color: #ffffff;">Brain Tumor</span> Detection<br>
+                <span style="color: #b39ddb;">With Artificial Intelligence</span>
+            </h1>
+            <p class="lead mt-3 text-white" style="opacity: 0.95;">
+                Advanced MRI analysis using deep learning. Get fast, accurate tumor
+                classification — glioma, meningioma, pituitary, or no tumor.
+                Download full medical reports with detailed treatment plans.
+            </p>
+            <a href="{{ url_for('register') }}" class="btn btn-primary-glow btn-lg mt-3 me-2">
+                <i class="fas fa-user-plus me-2"></i>Get Started
+            </a>
+            <a href="{{ url_for('login') }}" class="btn btn-outline-glow btn-lg mt-3">
+                <i class="fas fa-sign-in-alt me-2"></i>Login
+            </a>
+        </div>
+    </div>
+    <div class="col-lg-6 text-center">
+        <div class="pulse-wrapper">
+          <img src="{{ url_for('static', filename='brain-mri.jpg') }}"
+     onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1559757175-7cb057fba93c?w=600&h=400&fit=crop&auto=format';"
+     alt="Brain MRI Scan"
+     class="img-fluid rounded-4 shadow-lg hero-mri"
+     style="max-height: 420px; object-fit: cover;">
+        </div>
+    </div>
+</div>
+
+<!-- Brain Tumor Info Cards -->
+<div class="row g-4 mt-4">
+    <div class="col-md-3">
+        <div class="glass-card p-4 text-center h-100">
+            <i class="fas fa-brain fa-3x mb-3" style="color: #0ea5e9;"></i>
+            <h4 class="text-dark-card">Glioma</h4>
+            <p class="text-secondary">Arises from glial cells. Can be malignant and fast‑growing. Early detection is critical.</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="glass-card p-4 text-center h-100">
+            <i class="fas fa-shield-virus fa-3x mb-3" style="color: #0ea5e9;"></i>
+            <h4 class="text-dark-card">Meningioma</h4>
+            <p class="text-secondary">Originates in the brain lining. Usually benign, but can cause serious symptoms if large.</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="glass-card p-4 text-center h-100">
+            <i class="fas fa-dna fa-3x mb-3" style="color: #0ea5e9;"></i>
+            <h4 class="text-dark-card">Pituitary</h4>
+            <p class="text-secondary">Affects the master gland. Hormonal imbalances and vision problems are common signs.</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="glass-card p-4 text-center h-100">
+            <i class="fas fa-check-circle fa-3x mb-3" style="color: #10b981;"></i>
+            <h4 class="text-dark-card">No Tumor</h4>
+            <p class="text-secondary">A healthy scan. Our AI confirms no abnormal growth, giving you peace of mind.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
